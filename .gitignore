@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+npm-debug.log*
+
+# Локальные материалы, не относящиеся к проекту
+tz.txt
+f1.jpeg
