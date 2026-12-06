@@ -1,5 +1,7 @@
 # vibe.dev — портфолио с открытым ИИ-следом
 
+**Live:** https://dmp11.github.io/portfolio/
+
 Одностраничное портфолио на React + Vite + Tailwind CSS с двумя темами: **Light** (строгий минимализм) и **Dark** (неоновый технологичный акцент). Тема переключается в шапке, сохраняется в `localStorage` и учитывает системную настройку при первом визите.
 
 ## Запуск
@@ -62,3 +64,7 @@ npx tailwindcss init -p
 ```
 
 Затем скопируйте файлы проекта (как минимум `src/App.jsx`, `src/index.css`, `tailwind.config.js`, `postcss.config.js`).
+
+## Деплой
+
+Пуш в `main` запускает GitHub Actions (`.github/workflows/deploy.yml`): сборка через `npm ci && npm run build` и публикация `dist` на GitHub Pages.
