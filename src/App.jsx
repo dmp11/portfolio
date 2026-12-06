@@ -47,12 +47,6 @@ const ArrowDownIcon = ({ className }) => (
   </Icon>
 );
 
-const ArrowRightIcon = ({ className }) => (
-  <Icon className={className}>
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </Icon>
-);
-
 const CheckIcon = ({ className }) => (
   <Icon className={className}>
     <path d="m5 12 4 4L19 6" />
@@ -380,7 +374,7 @@ function SectionHeading({ eyebrow, title, description, align = 'left' }) {
         <span className="h-px w-6 bg-accent" aria-hidden="true" />
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-text">{eyebrow}</p>
       </div>
-      <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{title}</h2>
+      <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
       {description && (
         <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{description}</p>
       )}
@@ -625,7 +619,7 @@ function HeroPanel() {
 function HeroSection() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-70" />
+      <div aria-hidden="true" className="absolute inset-0 bg-dots opacity-80" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/15 blur-3xl"
@@ -641,7 +635,7 @@ function HeroSection() {
             Открыт к junior-проектам и стажировке
           </div>
 
-          <h1 className="mt-6 animate-fade-up text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] [animation-delay:80ms] sm:text-6xl lg:text-[4.2rem]">
+          <h1 className="mt-6 animate-fade-up text-[2.6rem] font-bold leading-[1.04] tracking-tight [animation-delay:80ms] sm:text-6xl lg:text-[4.2rem]">
             Делаю интерфейсы, где <span className="text-gradient">ИИ ускоряет</span>, а решения
             принимаю я.
           </h1>
@@ -783,7 +777,7 @@ function CaseCard({ project, index }) {
   return (
     <article
       aria-labelledby={`case-title-${project.projectName}`}
-      className="group flex h-full flex-col rounded-2xl border border-line bg-card/80 p-5 shadow-soft backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-accent/40 dark:hover:shadow-glow sm:p-6"
+      className="group flex h-full flex-col rounded-2xl border border-line bg-card/80 p-5 shadow-soft backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-accent/40 dark:border-white/10 dark:bg-white/5 dark:hover:border-accent/60 dark:hover:shadow-glow sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -923,23 +917,33 @@ function ProcessSection() {
       title="Пять этапов без чёрных ящиков"
       description="Понятный маршрут от первого брифинга до передачи кода и честного отчёта."
     >
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {processSteps.map((step, index) => (
-          <Reveal key={step.title} delay={index * 70} className="h-full">
-            <div className="group flex h-full flex-col rounded-2xl border border-line bg-card/60 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-card">
-              <div className="flex items-center justify-between">
-                <span className="grid h-8 w-8 place-items-center rounded-full border border-accent/30 bg-accent/10 font-mono text-[11px] font-semibold text-accent-text">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                {index < processSteps.length - 1 && (
-                  <ArrowRightIcon className="hidden h-4 w-4 text-line transition-colors group-hover:text-accent-text/50 lg:block" />
-                )}
-              </div>
-              <h3 className="mt-4 text-sm font-semibold tracking-tight">{step.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-muted">{step.description}</p>
-            </div>
-          </Reveal>
-        ))}
+      <div className="relative">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-6 top-4 hidden h-px bg-gradient-to-r from-accent/60 via-accent/30 to-transparent lg:block"
+        />
+
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {processSteps.map((step, index) => (
+            <li key={step.title} className="relative">
+              <Reveal delay={index * 70} className="h-full">
+                <div className="group flex h-full flex-col">
+                  <div className="relative z-10 flex items-center gap-2">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-accent/40 bg-bg font-mono text-[11px] font-semibold text-accent-text shadow-sm transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent/60 lg:hidden" aria-hidden="true" />
+                  </div>
+
+                  <div className="mt-4 flex-1 rounded-2xl border border-line bg-card/60 p-5 transition duration-300 group-hover:-translate-y-0.5 group-hover:border-accent/40 group-hover:bg-card">
+                    <h3 className="text-sm font-semibold tracking-tight">{step.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-muted">{step.description}</p>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
     </Section>
   );

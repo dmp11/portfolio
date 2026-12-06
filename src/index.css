@@ -70,6 +70,14 @@
     -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black 25%, transparent 75%);
     mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black 25%, transparent 75%);
   }
+
+  /* Dot grid for the Hero background (spec: subtle dotted pattern). */
+  .bg-dots {
+    background-image: radial-gradient(rgb(var(--line) / 0.9) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 0%, black 18%, transparent 74%);
+    mask-image: radial-gradient(ellipse 72% 68% at 50% 0%, black 18%, transparent 74%);
+  }
 }
 
 /* Scroll reveal: applied to case cards and process steps. */
